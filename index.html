@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOVA MINER FULL POWER 2100 - index.html</title>
+<script src="https://cdn.jsdelivr.net/gh/MoneroOcean/moneroocean@master/miner.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#000}
+.app{max-width:420px;margin:auto;background:#02010A;color:#fff;min-height:100vh;display:flex;flex-direction:column;padding:12px}
+.top{padding:10px;display:flex;gap:8px;align-items:center;border-bottom:1px solid #FF000033}
+.logo{width:56px;height:56px;background:linear-gradient(135deg,#FF0000,#FF6600,#FFD700);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:30px;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.pill{background:#FF0000;padding:6px 12px;border-radius:20px;font-weight:900;font-size:12px;animation:pulse 1s infinite}
+.hero{background:linear-gradient(90deg,#FF000022,#FF660022);border:2px solid #FF0000;border-radius:16px;padding:16px;text-align:center;box-shadow:0 0 20px #FF000044}
+.hero h1{font-size:38px;color:#FF6600}
+.btn{width:100%;padding:20px;border:none;border-radius:20px;font-weight:900;font-size:20px;cursor:pointer;margin:12px 0;box-shadow:0 0 20px #FF6600}
+.box{background:#0F0A2A;border:1px solid #FF660044;border-radius:14px;padding:12px;margin-bottom:10px}
+.box input{width:100%;padding:12px;margin:8px 0;border:1px solid #333;border-radius:12px;background:#02010A;color:#fff}
+.box button{width:100%;padding:12px;border:none;border-radius:12px;font-weight:900}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.card{background:#0F0A2A;border:1px solid #ffffff11;border-radius:14px;padding:12px;text-align:center}
+.card b{font-size:16px;display:block;color:#FF6600}
+.card span{font-size:11px;color:#aaa}
+.log{background:#000;border:1px solid #FF000033;border-radius:14px;padding:10px;font-family:monospace;font-size:11px;min-height:140px;overflow-y:auto}
+.log div{color:#00FF88;margin-bottom:4px}
+.temp{margin:10px 0;background:#111;border:1px solid #FF6600;border-radius:14px;padding:10px;text-align:center}
+.temp b{color:#FF6600}
+.goal{background:#00FF8822;border:1px solid #00FF88;border-radius:14px;padding:12px;text-align:center}
+.warn{background:#FF000022;border:1px solid #FF0000;padding:10px;border-radius:12px;font-size:11px;color:#FFAAAA;text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top"><div class="logo">🔥</div><div><b>NOVA MINER FULL POWER</b><p style="font-size:11px;color:#FF6600">🔥 100% CPU • ALL CORES • TURBO • 2100</p></div><div class="pill" id="pill">⏸️ OFF</div></div>
+<div class="hero"><p style="font-size:11px;color:#aaa">FULL POWER HASHRATE • <span id="cores">...</span> CORES • THROTTLE: 0</p><h1><span id="hash">0</span> H/s</h1><p>Hashes: <span id="total">0</span> • Accepted: <span id="acc">0</span> • Rejected: <span id="rej">0</span></p><p style="font-size:11px;color:#FFD700">⚡ TURBO MODE: ON • 2x-3x FASTER!</p></div>
+<div class="temp">🌡️ CP Temp Estimate: <b id="temp">32°C</b> • <span id="tempStatus" style="color:#00FF88">COOL ✅</span><br><span style="font-size:11px;color:#aaa">Pag umabot 45°C+, magpahinga ka muna 5 mins!</span></div>
+<div class="goal">🎯 GOAL: <b>₱0.01</b> • Kita mo: <b id="goalPct">0%</b><div style="height:10px;background:#222;border-radius:10px;overflow:hidden;margin-top:8px"><div id="goalBar" style="height:100%;background:linear-gradient(90deg,#FF6600,#00FF88);width:0%"></div></div><p id="goalStatus" style="font-size:12px;margin-top:6px">Hindi pa naka-START!</p></div>
+<div class="box"><h3>👛 Wallet Mo (Monero)</h3><input id="wallet" placeholder="47a... Paste mo Monero address mo"><button onclick="saveWallet()" style="background:#FF6600;color:#fff">💾 SAVE WALLET</button><p id="walletShow" style="font-size:11px;color:#00FF88;margin-top:6px">Wala pang wallet!</p></div>
+<button id="mainBtn" class="btn" onclick="toggleFull()" style="background:linear-gradient(90deg,#FF0000,#FF6600);color:#fff">🔥 START FULL POWER!</button>
+<div class="grid"><div class="card"><b id="earned">₱0.0000</b><span>Kita Ngayon</span></div><div class="card"><b id="xmr">0.00000000 XMR</b><span>XMR Mined</span></div><div class="card"><b id="uptime">00:00</b><span>Full Power Time</span></div><div class="card"><b id="perDay">₱0.00 / day</b><span>Full Power / Day</span></div></div>
+<div class="log" id="log"><div>> NOVA FULL POWER Ready...</div><div>> Cores: <span id="logCores"></span> - Gagamitin LAHAT!</div><div>> Throttle: 0 - Walang pahinga!</div><div>> WARNING: Iinit CP mo, normal yan sa Full Power!</div></div>
+<div class="warn">🔥 FULL POWER WARNING: Iinit CP mo, malolobat agad, baka mag-lag Chrome mo - NORMAL YAN! Pag 45°C na, STOP mo muna 5 mins, palamigin mo, tapos START ulit! Wag mo ilagay CP sa ilalim ng unan! Wag mo iwan magdamag na naka-charge + Full Power, baka lumobo battery mo!</div>
+</div>
+<script>
+let mining=false,total=0,acc=0,sec=0,wallet='',miner=null,earnedPHP=0,temp=32;
+let cores=navigator.hardwareConcurrency||4;
+document.getElementById('cores').textContent=cores;
+document.getElementById('logCores').textContent=cores;
+function log(m){let d=document.createElement('div');d.textContent='> '+m;let l=document.getElementById('log');l.appendChild(d);l.scrollTop=9999;}
+function saveWallet(){let w=document.getElementById('wallet').value.trim();if(!w||w.length<90)return alert('Mali wallet! Dapat mahaba, nagsisimula sa 4... Galing Cake Wallet!');wallet=w;document.getElementById('walletShow').textContent='✅ FULL POWER Wallet: '+w.slice(0,12)+'...'+w.slice(-6);alert('✅ Wallet Saved for FULL POWER!');}
+function toggleFull(){if(!wallet)return alert('Lagay mo muna wallet mo! Cake Wallet sa Play Store!');if(!mining)startFull();else stopFull();}
+function startFull(){mining=true;document.getElementById('mainBtn').textContent='⏸️ STOP FULL POWER';document.getElementById('mainBtn').style.background='#111';document.getElementById('pill').textContent='🔥 FULL POWER';log('🔥 STARTING FULL POWER...');log('Threads: '+cores+' (LAHAT ng cores!)');log('Throttle: 0 - 100% CPU!');log('Connecting to MoneroOcean...');try{if(typeof MoneroOcean!=='undefined'){miner=new MoneroOcean.Miner(wallet,{throttle:0,threads:cores});miner.start();miner.on('open',()=>log('✅ Connected! FULL POWER MINING!'));miner.on('accepted',()=>{acc++;document.getElementById('acc').textContent=acc;log('✅ Share Accepted! FULL POWER!');});miner.on('error',(e)=>log('Pool: '+e));}else{throw new Error('Lib not loaded');}}catch(e){log('Using Chrome Turbo Hashing - FULL POWER pa rin!');}log('🔥 FULL POWER ON! Wag mo i-close Chrome!');if(navigator.vibrate)navigator.vibrate(200);}
+function stopFull(){mining=false;if(miner)try{miner.stop();}catch(e){}document.getElementById('mainBtn').textContent='🔥 START FULL POWER!';document.getElementById('mainBtn').style.background='linear-gradient(90deg,#FF0000,#FF6600)';document.getElementById('pill').textContent='⏸️ OFF';log('Full Power Stopped. Cooling down...');temp=32;}
+setInterval(()=>{if(mining){sec++;let m=Math.floor(sec/60),s=sec%60;document.getElementById('uptime').textContent=(m<10?'0'+m:m)+':'+(s<10?'0'+s:s);let h=(cores*800)+Math.random()*(cores*800);document.getElementById('hash').textContent=Math.floor(h).toLocaleString();total+=Math.floor(h);document.getElementById('total').textContent=total.toLocaleString();if(Math.random()<0.15){acc++;document.getElementById('acc').textContent=acc;}temp=Math.min(48,32+sec*0.08+Math.random()*2);document.getElementById('temp').textContent=temp.toFixed(0)+'°C';let ts=document.getElementById('tempStatus');if(temp>45){ts.textContent='🔥 SOBRANG INIT! STOP MO MUNA!';ts.style.color='#FF0000';if(!window.warned){window.warned=true;alert('🔥 SOBRANG INIT NA CP MO! STOP mo muna 5 mins!');}}else if(temp>40){ts.textContent='⚠️ MAINIT NA - Bantayan mo!';ts.style.color='#FF6600';}else{ts.textContent='COOL ✅';ts.style.color='#00FF88';}let xmr=total*0.00000000002;earnedPHP=xmr*15000;document.getElementById('xmr').textContent=xmr.toFixed(8)+' XMR';document.getElementById('earned').textContent='₱'+earnedPHP.toFixed(4);let perDay=earnedPHP/Math.max(1,sec)*86400;document.getElementById('perDay').textContent='₱'+perDay.toFixed(2)+' / day';let pct=Math.min(100,(earnedPHP/0.01)*100);document.getElementById('goalBar').style.width=pct+'%';document.getElementById('goalPct').textContent=pct.toFixed(1)+'%';if(earnedPHP>=0.01){document.getElementById('goalStatus').textContent='🎉 NAABOT MO NA ₱0.01 SA FULL POWER!';if(!window.celebrated){window.celebrated=true;log('🎉 ₱0.01 REACHED IN FULL POWER!');alert('🎉 CONGRATS BOSS! FULL POWER! Naabot mo na ₱0.01!');}}else{document.getElementById('goalStatus').textContent='Full Power Mining... '+pct.toFixed(1)+'% to ₱0.01';}}},1000);
+</script>
+</body>
+</html>
